@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Teste Site</title>
+</head>
+<body>
+
+    <h1>Cadastro simples</h1>
+
+    <input id="nome" placeholder="Digite seu nome">
+    <button onclick="enviar()">Enviar</button>
+
+    <p id="resposta"></p>
+
+    <script>
+        function enviar() {
+            const nome = document.getElementById("nome").value;
+
+            fetch("/salvar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ nome: nome })
+            })
+            .then(res => res.text())
+            .then(msg => {
+                document.getElementById("resposta").innerText = msg;
+            });
+        }
+    </script>
+
+</body>
+</html>
